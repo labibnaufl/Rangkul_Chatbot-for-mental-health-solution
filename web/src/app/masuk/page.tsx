@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AuthFrame, nextPath } from "@/components/AuthFrame";
 import { Field, PasswordInput } from "@/components/kit";
+import { GoogleButton, OAuthDivider } from "@/components/GoogleButton";
 import { act, useRangkul } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +13,14 @@ export default function Masuk() {
   const router = useRouter();
   const { user } = useRangkul();
   const [error, setError] = useState("");
+
+  // Read once after mount (deferred to avoid hydration mismatch + cascading render).
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("error");
+    if (!q) return;
+    const t = window.setTimeout(() => setError(q), 0);
+    return () => window.clearTimeout(t);
+  }, []);
 
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,6 +47,8 @@ export default function Masuk() {
         </>
       }
     >
+      <GoogleButton />
+      <OAuthDivider />
       <form onSubmit={submit} onChange={() => error && setError("")} className="space-y-4">
         <Field label="Email"><Input name="email" type="email" required autoComplete="email" defaultValue={user?.email} placeholder="nama@kampus.ac.id" /></Field>
         <Field label="Kata sandi"><PasswordInput name="password" required autoComplete="current-password" /></Field>

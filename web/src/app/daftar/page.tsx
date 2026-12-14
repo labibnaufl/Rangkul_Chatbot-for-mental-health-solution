@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AuthFrame } from "@/components/AuthFrame";
 import { Icon } from "@/components/Icon";
 import { Field, PasswordInput } from "@/components/kit";
+import { GoogleButton, OAuthDivider } from "@/components/GoogleButton";
 import { act, resetAll } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -69,6 +70,9 @@ export default function Daftar() {
 
   return (
     <AuthFrame wide alert={!!error} scene="day" mood="Excited" title="Buat akun Rangkul" lead="Gratis untuk mahasiswa aktif." aside={aside}>
+      <GoogleButton label="Daftar dengan Google" />
+      <p className="mt-2 text-center text-xs text-ink-soft">Dengan Google, akun langsung jadi — datamu tetap hanya bisa dibaca dari akunmu.</p>
+      <OAuthDivider />
       <form onSubmit={next} className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Nama panggilan"><Input name="name" required autoComplete="nickname" placeholder="Dina" /></Field>
